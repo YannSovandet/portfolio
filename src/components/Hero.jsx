@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa";
 
 function Hero() {
@@ -14,69 +13,40 @@ function Hero() {
       <div className="relative z-10 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
         {/* Left Side */}
-        <motion.div
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="text-center lg:text-left order-2 lg:order-1"
-        >
+        <div className="animate-enter text-center lg:text-left order-2 lg:order-1">
 
           {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-cyan-400 font-semibold tracking-[4px] uppercase text-sm sm:text-base"
-          >
+          <p className="animate-enter text-cyan-400 font-semibold tracking-[4px] uppercase text-sm sm:text-base" style={{ animationDelay: "0.05s" }}>
             Welcome To My Portfolio
-          </motion.p>
+          </p>
 
           {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mt-6"
-          >
+          <h1 className="animate-enter text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mt-6" style={{ animationDelay: "0.10s" }}>
             Hi, I'm{" "}
             <span className="text-cyan-400">
               Yann Sovandet
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Role */}
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="text-xl sm:text-2xl lg:text-3xl text-slate-300 mt-6"
-          >
+          <h2 className="animate-enter text-xl sm:text-2xl lg:text-3xl text-slate-300 mt-6" style={{ animationDelay: "0.15s" }}>
             Flutter Developer
-          </motion.h2>
+          </h2>
 
           {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="text-slate-400 text-base sm:text-lg leading-8 mt-8 max-w-2xl mx-auto lg:mx-0"
-          >
+          <p className="animate-enter text-slate-400 text-base sm:text-lg leading-8 mt-8 max-w-2xl mx-auto lg:mx-0" style={{ animationDelay: "0.20s" }}>
             I build beautiful, scalable, and
             high-performance cross-platform
-            mobile applications with Flutter.
-          </motion.p>
+            mobile applications with Flutter. 
+            I'm willing to learn new technologies.
+          </p>
 
           {/* Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-            className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 sm:gap-5 mt-10"
-          >
+          <div className="animate-enter flex flex-col sm:flex-row justify-center lg:justify-start gap-4 sm:gap-5 mt-10" style={{ animationDelay: "0.25s" }}>
 
             {/* Download CV */}
             <a
-              href="/Yann Sovandet_CV.pdf"
+              href="/Yann%20Sovandet_CV.pdf"
               download
               className="bg-cyan-500 hover:bg-cyan-600 px-6 sm:px-8 py-4 rounded-2xl font-semibold text-white transition duration-300 shadow-lg shadow-cyan-500/20 hover:scale-105 text-center"
             >
@@ -91,18 +61,14 @@ function Hero() {
               View Projects
             </a>
 
-          </motion.div>
+          </div>
 
           {/* Social Icons */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
-            className="flex justify-center lg:justify-start gap-5 mt-10"
-          >
+          <div className="animate-enter flex justify-center lg:justify-start gap-5 mt-10" style={{ animationDelay: "0.30s" }}>
 
             {/* Github */}
             <a
+              aria-label="Github"
               href="https://github.com/YannSovandet"
               target="_blank"
               rel="noopener noreferrer"
@@ -113,6 +79,7 @@ function Hero() {
 
             {/* LinkedIn */}
             <a
+              aria-label="LinkedIn"
               href="https://www.linkedin.com/feed/"
               target="_blank"
               rel="noopener noreferrer"
@@ -123,7 +90,8 @@ function Hero() {
 
             {/* Telegram */}
             <a
-              href="https://t.me/the_vandet"
+              aria-label="Telegram"
+              href="https://t.me/Vandet_29"
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-xl sm:text-2xl text-white hover:bg-cyan-500 transition hover:scale-110"
@@ -131,17 +99,12 @@ function Hero() {
               <FaTelegram />
             </a>
 
-          </motion.div>
+          </div>
 
-        </motion.div>
+        </div>
 
         {/* Right Side */}
-        <motion.div
-          initial={{ opacity: 0, x: 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="flex justify-center order-1 lg:order-2"
-        >
+        <div className="animate-enter flex justify-center order-1 lg:order-2">
 
           <div className="relative">
 
@@ -149,16 +112,7 @@ function Hero() {
             <div className="absolute inset-0 bg-cyan-500/30 blur-3xl rounded-full"></div>
 
             {/* Profile Card */}
-            <motion.div
-              animate={{
-                y: [0, -15, 0],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 4,
-              }}
-              className="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] md:w-[400px] md:h-[400px] rounded-[40px] bg-slate-900 border border-slate-800 backdrop-blur-xl flex items-center justify-center shadow-2xl"
-            >
+            <div className="animate-float relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] md:w-[400px] md:h-[400px] rounded-[40px] bg-slate-900 border border-slate-800 flex items-center justify-center shadow-2xl">
 
               <div className="text-center">
 
@@ -166,8 +120,11 @@ function Hero() {
                 <div className="w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 mx-auto rounded-full p-1 bg-gradient-to-br from-cyan-400 to-blue-600 shadow-2xl">
 
                   <img
-                    src="/profile.jpg"
-                    alt="profile"
+                    src="/profile.webp"
+                    alt="Yann Sovandet"
+                    width="512"
+                    height="658"
+                    fetchPriority="high"
                     className="w-full h-full rounded-full object-cover"
                   />
 
@@ -183,11 +140,11 @@ function Hero() {
 
               </div>
 
-            </motion.div>
+            </div>
 
           </div>
 
-        </motion.div>
+        </div>
 
       </div>
 

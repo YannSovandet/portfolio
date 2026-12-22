@@ -1,7 +1,7 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 
 function Contact() {
+  const [sending, setSending] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -16,11 +16,15 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSending(true);
 
-    emailjs
-      .send(
+    try {
+      // Load EmailJS only when someone actually sends a message
+      const { default: emailjs } = await import("@emailjs/browser");
+
+      await emailjs.send(
         "service_xtm5dks",
         "template_foorbuc",
         {
@@ -29,22 +33,16 @@ function Contact() {
           message: formData.message,
         },
         "qfgRrweaWjj-x7CK_"
-      )
-      .then(
-        () => {
-          alert("Message sent successfully!");
-
-          setFormData({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          alert("Failed to send message.");
-          console.log(error);
-        }
       );
+
+      alert("Message sent successfully!");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      alert("Failed to send message.");
+      console.log(error);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -79,12 +77,13 @@ function Contact() {
             {/* Name */}
             <div>
 
-              <label className="block mb-3 font-medium">
+              <label htmlFor="name" className="block mb-3 font-medium">
                 Name
               </label>
 
               <input
                 type="text"
+                id="name"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -98,12 +97,13 @@ function Contact() {
             {/* Email */}
             <div>
 
-              <label className="block mb-3 font-medium">
+              <label htmlFor="email" className="block mb-3 font-medium">
                 Email
               </label>
 
               <input
                 type="email"
+                id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -117,12 +117,13 @@ function Contact() {
             {/* Message */}
             <div>
 
-              <label className="block mb-3 font-medium">
+              <label htmlFor="message" className="block mb-3 font-medium">
                 Message
               </label>
 
               <textarea
                 rows="5"
+                id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
@@ -136,9 +137,10 @@ function Contact() {
             {/* Button */}
             <button
               type="submit"
-              className="w-full bg-cyan-500 hover:bg-cyan-600 py-4 rounded-2xl font-bold tracking-wider transition duration-300"
+              disabled={sending}
+              className="w-full bg-cyan-500 hover:bg-cyan-600 py-4 rounded-2xl disabled:opacity-60 font-bold tracking-wider transition duration-300"
             >
-              SEND MESSAGE
+              {sending ? "SENDING..." : "SEND MESSAGE"}
             </button>
 
           </form>

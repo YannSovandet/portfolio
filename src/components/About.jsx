@@ -30,12 +30,13 @@ function About() {
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
                 
                 <span className="block text-cyan-400 mt-2">
-                  Flutter Developer
+                  Yann Sovandet
                 </span>
               </h3>
 
               <p className="text-slate-400 text-base md:text-lg leading-8 md:leading-9 mt-8">
                 I am fresh graduate with Bachelor's degree in Computer Science from the Royal University of Phnom Penh (RUPP).
+
               </p>
 
               <p className="text-slate-400 text-base md:text-lg leading-8 md:leading-9 mt-6">
@@ -43,6 +44,7 @@ function About() {
                 cross-platform applications for both
                 iOS and Android using Flutter,
                 Firebase, Laravel, and RESTful APIs.
+                
               </p>
 
             </div>
@@ -53,7 +55,7 @@ function About() {
               <div className="bg-slate-800 rounded-3xl p-6 md:p-8 text-center">
 
                 <h3 className="text-4xl md:text-5xl font-bold text-cyan-400">
-                  4+
+                  3+
                 </h3>
 
                 <p className="text-slate-400 mt-4 text-sm md:text-base">
@@ -65,7 +67,7 @@ function About() {
               <div className="bg-slate-800 rounded-3xl p-6 md:p-8 text-center">
 
                 <h3 className="text-4xl md:text-5xl font-bold text-blue-400">
-                  New
+                 School
                 </h3>
 
                 <p className="text-slate-400 mt-4 text-sm md:text-base">

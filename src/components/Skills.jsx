@@ -6,8 +6,8 @@ function Skills() {
     "Firebase",
     "RESTful API",
     "JWT",
-    "SQL(Navicat)",
-    "Version Control",
+    "SQL Query",
+    "Git",
   ];
 
   return (

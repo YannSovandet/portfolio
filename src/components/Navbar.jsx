@@ -28,6 +28,16 @@ function Navbar() {
             >
               Skills
             </a>
+            
+          </li>
+           <li>
+            <a
+              href="#experience"
+              className="px-5 py-2 rounded-xl hover:bg-cyan-500 hover:text-white transition duration-300"
+            >
+              Experience
+            </a>
+            
           </li>
 
           <li>
